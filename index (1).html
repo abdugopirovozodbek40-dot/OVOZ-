@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ovozim AI — Tilingiz, Ovozingiz, Daromadingiz</title>
+  <meta name="description" content="Qoraqalpoq va o‘zbek tillarini raqamlashtirish hamda nogironligi bor shaxslar va yoshlar uchun uydan turib daromad topish inklyuziv AI platformasi." />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 38px rgba(37, 99, 235, 0.16);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-scale: 1;
+    }
+
+    body.large-font {
+      --font-scale: 1.15;
+    }
+
+    body.high-contrast {
+      --bg: #060911;
+      --surface: #111827;
+      --surface-soft: #1f2937;
+      --text: #f9fafb;
+      --text-muted: #d1d5db;
+      --border: #374151;
+      --primary: #3b82f6;
+      --primary-dark: #60a5fa;
+      --primary-soft: #1e3a8a;
+      --accent: #14b8a6;
+      --accent-soft: #134e4a;
+      --warning: #fbbf24;
+      --warning-soft: #451a03;
+      --danger: #f87171;
+      --danger-soft: #450a0a;
+      --success: #34d399;
+      --success-soft: #064e3b;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      transition: background 0.25s ease, color 0.25s ease;
+      padding-bottom: 56px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Top Accessibility & Language Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.16em;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78em;
+      color: var(--text-muted);
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82em;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Inclusive Social Banner */
+    .inclusive-banner {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.12), rgba(37, 99, 235, 0.1));
+      border: 1px solid rgba(13, 148, 136, 0.28);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .inclusive-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .inclusive-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .inclusive-text strong {
+      display: block;
+      font-size: 0.92em;
+      color: var(--text);
+    }
+
+    .inclusive-text span {
+      font-size: 0.82em;
+      color: var(--text-muted);
+    }
+
+    .role-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82em;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hero Wallet & Gamification Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 740px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wallet-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .wallet-card::after {
+      content: "";
+      position: absolute;
+      right: -35px;
+      top: -35px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+    }
+
+    .wallet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .wallet-label {
+      font-size: 0.86em;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .wallet-balance {
+      font-size: 2.2em;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 4px 0 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .wallet-balance.bump {
+      transform: scale(1.06);
+    }
+
+    .wallet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .withdraw-btn {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85em;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease;
+    }
+
+    .withdraw-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .funding-pill {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76em;
+      font-weight: 600;
+    }
+
+    /* Progress & XP Card */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 700;
+    }
+
+    .badge-rank {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-streak {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .daily-goal-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88em;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .xp-subtext {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8em;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 11px 10px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.88em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Voice Recording Studio Card */
+    .studio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .task-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8em;
+      font-weight: 700;
+    }
+
+    .reward-pill {
+      background: var(--success-soft);
+      color: var(--success);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82em;
+      font-weight: 800;
+    }
+
+    .prompt-box {
+      background: var(--surface-soft);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .prompt-lang-label {
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prompt-sentence {
+      font-size: 1.34em;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .prompt-purpose {
+      font-size: 0.84em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tts-btn {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82em;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .tts-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Waveform & Recorder Controls */
+    .visualizer-wrap {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    canvas#waveform {
+      width: 100%;
+      height: 76px;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .rec-status-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82em;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .rec-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #94a3b8;
+      margin-right: 6px;
+    }
+
+    .rec-dot.live {
+      background: #ef4444;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .recorder-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-main {
+      border: none;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 0.95em;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-record {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.28);
+    }
+
+    .btn-record:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-stop {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    body.high-contrast .btn-stop {
+      background: #f9fafb;
+      color: #090d16;
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-submit:disabled, .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .audio-preview-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: var(--primary-soft);
+      border-radius: var(--radius-sm);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .audio-preview-box.visible {
+      display: flex;
+    }
+
+    audio {
+      height: 36px;
+      max-width: 100%;
+    }
+
+    .download-audio-link {
+      font-size: 0.82em;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      background: var(--surface);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Task List Section ("Sizga mos topshiriqlar") */
+    .section-title {
+      font-size: 1.12em;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+    }
+
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .task-card.selected {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .task-card.done {
+      opacity: 0.74;
+    }
+
+    .task-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78em;
+      font-weight: 700;
+    }
+
+    .task-card-text {
+      font-size: 0.94em;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .task-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8em;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    /* Verification (Anti-Fraud) Tab */
+    .verify-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .verify-sample {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin: 16px 0;
+    }
+
+    .verify-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 540px) {
+      .verify-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Jury & Sustainability Tab */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-val {
+      font-size: 1.75em;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.84em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .info-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-block h3 {
+      font-size: 1.05em;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .flow-step {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .flow-step strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.92em;
+    }
+
+    .flow-step span {
+      font-size: 0.82em;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8em;
+      color: var(--text-muted);
+    }
+
+    .reset-demo-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.85em;
+      cursor: pointer;
+    }
+
+    .reset-demo-btn:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-box h3 {
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 0.9em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.95em;
+      margin-bottom: 12px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 0.88em;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transform: translateY(130%);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1100;
+      max-width: 340px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Top Bar: Brand + Accessibility + Language -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-logo">🎙️</div>
+      <div>
+        <div class="brand-title">Ovozim AI</div>
+        <div class="brand-sub" data-i18n="tagline">Tilingiz, ovozingiz, daromadingiz</div>
+      </div>
+    </div>
+
+    <div class="controls-group">
+      <button class="pill-btn" id="btn-font" onclick="toggleLargeFont()" title="Katta shrift">
+        <span>A+</span> <span data-i18n="largeFont">Katta shrift</span>
+      </button>
+      <button class="pill-btn" id="btn-contrast" onclick="toggleContrast()" title="Yuqori kontrast">
+        <span>🌓</span> <span data-i18n="contrast">Kontrast</span>
+      </button>
+      <button class="pill-btn active" id="lang-uz" onclick="setLang('uz')">O‘zbekcha</button>
+      <button class="pill-btn" id="lang-qq" onclick="setLang('qq')">Qaraqalpaqsha</button>
+    </div>
+  </header>
+
+  <!-- Inclusive Employment & Social Mission Banner -->
+  <section class="inclusive-banner">
+    <div class="inclusive-info">
+      <div class="inclusive-icon">♿</div>
+      <div class="inclusive-text">
+        <strong data-i18n="incTitle">Inklyuziv bandlik va ona tilini raqamlashtirish dasturi</strong>
+        <span data-i18n="incDesc">Siz yozgan ovozlar ko‘zi ojizlar uchun qoraqalpoq va o‘zbek ekran o‘quvchi (TTS) modellarini yaratishga xizmat qiladi.</span>
+      </div>
+    </div>
+    <select class="role-select" id="user-category" onchange="updateCategoryBadge()" aria-label="Ijtimoiy toifa">
+      <option value="inclusive">♿ Uydan ishlaydigan inklyuziv ishtirokchi</option>
+      <option value="youth">🎓 Yoshlar daftari ishtirokchisi</option>
+      <option value="women">👩 Ayollar daftari / Dekretdagi ona</option>
+      <option value="volunteer">🌟 Ona tili ko‘ngillisi</option>
+    </select>
+  </section>
+
+  <!-- Hero Wallet + Progress Cards -->
+  <section class="hero-grid">
+    <!-- Wallet Card -->
+    <div class="wallet-card">
+      <div class="wallet-top">
+        <div>
+          <div class="wallet-label" data-i18n="walletLabel">Hamyoningiz</div>
+          <div class="wallet-balance" id="wallet-amount">2 600 so‘m</div>
+        </div>
+        <span class="funding-pill" data-i18n="fundingBadge">B2B + Til granti hisobidan</span>
+      </div>
+
+      <div class="wallet-actions">
+        <button class="withdraw-btn" onclick="openWithdrawModal()" data-i18n="withdrawBtn">💳 Pulni yechish (Humo / Uzcard)</button>
+        <span style="font-size: 0.78em; opacity: 0.92;" id="recorded-count-label">Jami yozilgan: 3 ta audio</span>
+      </div>
+    </div>
+
+    <!-- Gamification & Daily Goal Card -->
+    <div class="progress-card">
+      <div class="badges-row">
+        <span class="status-badge badge-rank" id="rank-badge">⭐ Yangi ovoz</span>
+        <span class="status-badge badge-streak" id="streak-badge">🔥 1 kun</span>
+      </div>
+
+      <div class="daily-goal-box">
+        <div class="goal-header">
+          <span data-i18n="dailyGoal">Kunlik maqsad</span>
+          <span id="goal-fraction">3/5</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="goal-bar" style="width: 60%;"></div>
+        </div>
+        <div class="xp-subtext">
+          <span id="xp-total">Jami: 60 XP</span>
+          <span id="xp-next">Keyingi darajagacha: 40 XP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Navigation Tabs -->
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('record', this)">
+      <span>🎙️</span> <span data-i18n="tabRecord">Ovoz yozish</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('verify', this)">
+      <span>🛡️</span> <span data-i18n="tabVerify">Ovozni tekshirish</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('impact', this)">
+      <span>📊</span> <span data-i18n="tabImpact">Ijtimoiy ta’sir & Model</span>
+    </button>
+  </nav>
+
+  <!-- TAB 1: VOICE RECORDING STUDIO -->
+  <main id="tab-record" class="tab-panel active">
+    <div class="studio-card">
+      <div class="studio-header">
+        <span class="task-tag" id="current-task-category">🏥 Tibbiy inklyuzivlik · Qaraqalpaqsha</span>
+        <span class="reward-pill" id="current-task-reward">+1 200 so‘m · +15 XP</span>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-lang-label">
+          <span data-i18n="promptInstruction">Quyidagi gapni tiniq va tabiiy ovozda o‘qing:</span>
+          <button class="tts-btn" onclick="speakPrompt()" type="button">
+            <span>🔊</span> <span data-i18n="listenPrompt">Matnni eshitish</span>
+          </button>
+        </div>
+        <div class="prompt-sentence" id="prompt-text">
+          «Shıpaker qabıllawına jazılıw ushın dizimge alıw bólimine múrájat etiń.»
+        </div>
+        <div class="prompt-purpose" id="prompt-purpose">
+          🎯 Maqsad: Ko‘zi ojiz bemorlar uchun poliklinika ovozli navigatorini o‘qitish.
+        </div>
+      </div>
+
+      <!-- Real-time Audio Waveform Visualizer -->
+      <div class="visualizer-wrap">
+        <canvas id="waveform" width="800" height="76"></canvas>
+        <div class="rec-status-line">
+          <span><i class="rec-dot" id="rec-dot"></i><span id="rec-status-text">Mikrofon tayyor</span></span>
+          <span id="rec-timer">00:00</span>
+        </div>
+      </div>
+
+      <!-- Recorder Action Buttons -->
+      <div class="recorder-controls">
+        <button class="btn-main btn-record" id="btn-start-rec" onclick="startRecording()">
+          <span>🎙️</span> <span data-i18n="startRec">Ovoz yozishni boshlash</span>
+        </button>
+        <button class="btn-main btn-stop" id="btn-stop-rec" onclick="stopRecording()" style="display:none;">
+          <span>⏹️</span> <span data-i18n="stopRec">To‘xtatish</span>
+        </button>
+        <button class="btn-main btn-secondary" id="btn-reset-rec" onclick="resetRecording()" disabled>
+          <span>🔄</span> <span data-i18n="reRecord">Qayta yozish</span>
+        </button>
+        <button class="btn-main btn-submit" id="btn-submit-rec" onclick="submitRecording()" disabled>
+          <span>✅</span> <span data-i18n="submitRec">Yuborish va daromad olish</span>
+        </button>
+      </div>
+
+      <!-- Recorded Audio Playback Bar -->
+      <div class="audio-preview-box" id="audio-preview-box">
+        <span style="font-size: 0.85em; font-weight: 700;" data-i18n="recordedAudioLabel">🎧 Yozilgan ovozingiz:</span>
+        <audio id="audio-player" controls></audio>
+        <a id="download-audio-btn" class="download-audio-link" download="ovozim-yozuv.webm" href="#">⬇️ Yuklab olish</a>
+      </div>
+    </div>
+
+    <!-- Recommended Tasks List ("Sizga mos topshiriqlar") -->
+    <div class="section-title">
+      <span data-i18n="tasksTitle">Sizga mos topshiriqlar</span>
+      <span style="font-size: 0.78em; color: var(--text-muted); font-weight: 600;" data-i18n="tasksHint">Tanlash uchun ustiga bosing</span>
+    </div>
+    <div class="tasks-grid" id="tasks-grid"></div>
+  </main>
+
+  <!-- TAB 2: PEER VERIFICATION (ANTI-FRAUD QUALITY CONTROL) -->
+  <section id="tab-verify" class="tab-panel">
+    <div class="verify-card">
+      <div class="studio-header">
+        <span class="task-tag">🛡️ Anti-Fraud · Sifat nazorati</span>
+        <span class="reward-pill">+400 so‘m · +10 XP</span>
+      </div>
+      <h3 style="margin-bottom: 6px;" data-i18n="verifyTitle">Boshqa foydalanuvchi ovozini tekshiring</h3>
+      <p style="font-size: 0.88em; color: var(--text-muted);" data-i18n="verifySub">
+        Har bir audio kamida 2 nafar ishtirokchi tomonidan tasdiqlangandan keyingina sun’iy intellekt bazasiga qo‘shiladi. Bu soxta yoki shovqinli yozuvlarning oldini oladi.
+      </p>
+
+      <div class="verify-sample">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; font-size:0.82em; color:var(--text-muted);">
+          <span id="verify-meta">ID #4092 · Qaraqalpaqsha · Tasdiqlash: 1/2</span>
+          <button class="tts-btn" type="button" onclick="playSampleVerificationAudio()">▶️ <span data-i18n="playSample">Namuna audioni eshitish</span></button>
+        </div>
+        <div style="font-size: 1.15em; font-weight: 700;" id="verify-sentence">
+          «Mámleketlik xızmetler orayınan elektron gezek alıw ushın terminaldan paydalanıń.»
+        </div>
+      </div>
+
+      <div class="verify-actions">
+        <button class="btn-main btn-submit" style="justify-content:center;" onclick="submitVerification(true)">
+          <span>👍</span> <span data-i18n="verifyGood">Tiniq va to‘g‘ri o‘qilgan (+400 so‘m)</span>
+        </button>
+        <button class="btn-main btn-secondary" style="justify-content:center;" onclick="submitVerification(false)">
+          <span>⚠️</span> <span data-i18n="verifyBad">Shovqinli / Xato o‘qilgan (+400 so‘m)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: JURY & SOCIAL IMPACT / SUSTAINABILITY MODEL -->
+  <section id="tab-impact" class="tab-panel">
+    <div class="impact-grid">
+      <div class="metric-card">
+        <div class="metric-val">500+</div>
+        <div class="metric-label" data-i18n="metric1">6 oyda inklyuziv va yosh ishtirokchilar qamrovi</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">50 000+</div>
+        <div class="metric-label" data-i18n="metric2">Tozalangan qoraqalpoq va o‘zbek ovozli iboralar</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">100%</div>
+        <div class="metric-label" data-i18n="metric3">Uydan turib, sarmoyasiz daromad imkoniyati</div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <h3 data-i18n="financeTitle">💰 «2 600 so‘m qayerdan to‘lanadi?» — Moliyaviy barqarorlik modeli</h3>
+      <p style="font-size: 0.9em; color: var(--text-muted);" data-i18n="financeSub">
+        Loyiha nafaqat ijtimoiy muammoni hal qiladi, balki o‘zini-o‘zi moliyalashtiruvchi barqaror ekotizimga ega:
+      </p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <strong data-i18n="step1Title">1. B2B Buyurtmalar</strong>
+          <span data-i18n="step1Desc">Banklar, aloqa operatorlari (call-markaz robotlari) va IT-kompaniyalarga tozalangan qoraqalpoq/o‘zbek audio datasetlarni litsenziyalash.</span>
+        </div>
+        <div class="flow-step">
+          <strong data-i18n="step2Title">2. Davlat tilini rivojlantirish grantlari</strong>
+          <span data-i18n="step2Desc">Ona tilini raqamlashtirish va sun’iy intellekt modellarini yaratish bo‘yicha maqsadli grantlar.</span>
+        </div>
+        <div class="flow-step">
+          <strong data-i18n="step3Title">3. Ijtimoiy taqsimot (70 / 30)</strong>
+          <span data-i18n="step3Desc">Tushumning 70% qismi bevosita nogironligi bor shaxslar va yoshlar hamyoniga to‘lanadi, 30% qismi ko‘zi ojizlar uchun bepul TTS dasturiga yo‘naltiriladi.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <h3 data-i18n="dualImpactTitle">♿ Inklyuzivlikning ikki tomonlama samarasi</h3>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <strong data-i18n="inSideTitle">Kirish tomonida (Bandlik)</strong>
+          <span data-i18n="inSideDesc">Tayanch-harakat tizimida nuqsoni bor fuqarolar, dekretdagi onalar («Ayollar daftari») va chekka tuman yoshlari («Yoshlar daftari») faqat smartfon orqali daromad topadi.</span>
+        </div>
+        <div class="flow-step">
+          <strong data-i18n="outSideTitle">Natija tomonida (Mahsulot)</strong>
+          <span data-i18n="outSideDesc">Yig‘ilgan ovoz bazasi asosida ko‘zi ojizlar uchun birinchi tabiiy qoraqalpoqcha ekran o‘quvchi (Screen Reader) hamda nutqida nuqsoni borlar uchun ovozli yordamchi yaratiladi.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <span>«Meniń baslamam — Watanım keleshegi» · «Eń paydalı sociallıq baslama» MVP</span>
+    <button class="reset-demo-btn" onclick="resetDemoState()" title="Taqdimot oldidan boshlang‘ich holatga qaytarish">
+      ↺ Demo holatni tiklash
+    </button>
+  </footer>
+</div>
+
+<!-- Withdraw Modal -->
+<div class="modal-backdrop" id="withdraw-modal">
+  <div class="modal-box">
+    <h3>💳 Daromadni kartaga yechish</h3>
+    <p>Hozirgi balansingiz: <strong id="modal-balance">2 600 so‘m</strong>. Minimal yechish chegarasi: 5 000 so‘m (yana 2 ta topshiriq bajarilganda ochiladi).</p>
+    <input type="text" class="input-field" placeholder="8600 •••• •••• •••• (Uzcard / Humo)" maxlength="19" />
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button class="btn-main btn-secondary" style="padding:10px 16px;" onclick="closeWithdrawModal()">Yopish</button>
+      <button class="btn-main btn-submit" style="padding:10px 16px;" onclick="processWithdraw()">So‘rov yuborish</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'ovozim_ai_mvp_v1';
+
+  const defaultTasks = [
+    {
+      id: 1,
+      lang: 'Qaraqalpaqsha',
+      category: '🏥 Tibbiy inklyuzivlik',
+      reward: 1200,
+      xp: 15,
+      sentence: '«Shıpaker qabıllawına jazılıw ushın dizimge alıw bólimine múrájat etiń.»',
+      purpose: 'Ko‘zi ojiz bemorlar uchun poliklinika ovozli navigatorini o‘qitish.',
+      done: false
+    },
+    {
+      id: 2,
+      lang: 'O‘zbekcha',
+      category: '🏛️ Davlat xizmatlari',
+      reward: 1000,
+      xp: 15,
+      sentence: '«Davlat xizmatlari markazidan elektron navbat olish uchun raqamni tanlang.»',
+      purpose: 'DXM terminallariga o‘zbekcha ovozli yordamchi o‘rnatish.',
+      done: false
+    },
+    {
+      id: 3,
+      lang: 'Qaraqalpaqsha',
+      category: '🚌 Jamoat transporti',
+      reward: 1200,
+      xp: 20,
+      sentence: '«Keyingi bándirgi — Qaraqalpaq mámleketlik universiteti. Esikler jabıladı.»',
+      purpose: 'Nukus avtobuslarida ko‘zi ojiz yo‘lovchilar uchun ovozli e’lon tizimi.',
+      done: false
+    },
+    {
+      id: 4,
+      lang: 'O‘zbekcha',
+      category: '💳 Bank va moliya',
+      reward: 1000,
+      xp: 15,
+      sentence: '«Kartangiz balansini tekshirish uchun maxfiy kodni kiriting.»',
+      purpose: 'Bankomatlar uchun xavfsiz o‘zbekcha audio-yo‘riqnoma.',
+      done: false
+    }
+  ];
+
+  // Load saved state or initialize defaults
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          balance: parsed.balance ?? 2600,
+          xp: parsed.xp ?? 60,
+          completedToday: parsed.completedToday ?? 3,
+          totalRecorded: parsed.totalRecorded ?? 3,
+          tasks: parsed.tasks ?? JSON.parse(JSON.stringify(defaultTasks))
+        };
+      }
+    } catch (e) {}
+    return {
+      balance: 2600,
+      xp: 60,
+      completedToday: 3,
+      totalRecorded: 3,
+      tasks: JSON.parse(JSON.stringify(defaultTasks))
+    };
+  }
+
+  let state = loadState();
+  const dailyTarget = 5;
+  let currentLang = 'uz';
+  let selectedTaskId = 1;
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function resetDemoState() {
+    localStorage.removeItem(STORAGE_KEY);
+    state = loadState();
+    selectedTaskId = 1;
+    selectTask(1);
+    updateDashboardUI();
+    renderTasks();
+    showToast('↺ Demo boshlang‘ich holatga (2 600 so‘m · 3/5) qaytarildi!');
+  }
+
+  // Audio Recording State
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let audioBlobUrl = null;
+  let isRecording = false;
+  let isDemoMode = false;
+  let timerInterval = null;
+  let secondsElapsed = 0;
+  let audioContext = null;
+  let analyser = null;
+  let animationFrameId = null;
+
+  const verifySamples = [
+    {
+      meta: 'ID #4092 · Qaraqalpaqsha · Tasdiqlash: 1/2',
+      sentence: '«Mámleketlik xızmetler orayınan elektron gezek alıw ushın terminaldan paydalanıń.»'
+    },
+    {
+      meta: 'ID #4095 · O‘zbekcha · Tasdiqlash: 1/2',
+      sentence: '«Dorixonadan retsept bo‘yicha dori olish uchun shifokor yo‘llanmasini ko‘rsating.»'
+    },
+    {
+      meta: 'ID #4101 · Qaraqalpaqsha · Tasdiqlash: 0/2',
+      sentence: '«Búgin Nókis qalasında hawa rayı ashıq hám jıllı boladı.»'
+    }
+  ];
+  let verifyIndex = 0;
+
+  const i18n = {
+    uz: {
+      tagline: 'Tilingiz, ovozingiz, daromadingiz',
+      largeFont: 'Katta shrift',
+      contrast: 'Kontrast',
+      incTitle: 'Inklyuziv bandlik va ona tilini raqamlashtirish dasturi',
+      incDesc: 'Siz yozgan ovozlar ko‘zi ojizlar uchun qoraqalpoq va o‘zbek ekran o‘quvchi (TTS) modellarini yaratishga xizmat qiladi.',
+      walletLabel: 'Hamyoningiz',
+      fundingBadge: 'B2B + Til granti hisobidan',
+      withdrawBtn: '💳 Pulni yechish (Humo / Uzcard)',
+      dailyGoal: 'Kunlik maqsad',
+      tabRecord: 'Ovoz yozish',
+      tabVerify: 'Ovozni tekshirish',
+      tabImpact: 'Ijtimoiy ta’sir & Model',
+      promptInstruction: 'Quyidagi gapni tiniq va tabiiy ovozda o‘qing:',
+      listenPrompt: 'Matnni eshitish',
+      startRec: 'Ovoz yozishni boshlash',
+      stopRec: 'To‘xtatish',
+      reRecord: 'Qayta yozish',
+      submitRec: 'Yuborish va daromad olish',
+      recordedAudioLabel: '🎧 Yozilgan ovozingiz:',
+      tasksTitle: 'Sizga mos topshiriqlar',
+      tasksHint: 'Tanlash uchun ustiga bosing',
+      verifyTitle: 'Boshqa foydalanuvchi ovozini tekshiring',
+      verifySub: 'Har bir audio kamida 2 nafar ishtirokchi tomonidan tasdiqlangandan keyingina sun’iy intellekt bazasiga qo‘shiladi. Bu soxta yoki shovqinli yozuvlarning oldini oladi.',
+      playSample: 'Namuna audioni eshitish',
+      verifyGood: 'Tiniq va to‘g‘ri o‘qilgan (+400 so‘m)',
+      verifyBad: 'Shovqinli / Xato o‘qilgan (+400 so‘m)',
+      metric1: '6 oyda inklyuziv va yosh ishtirokchilar qamrovi',
+      metric2: 'Tozalangan qoraqalpoq va o‘zbek ovozli iboralar',
+      metric3: 'Uydan turib, sarmoyasiz daromad imkoniyati',
+      financeTitle: '💰 «2 600 so‘m qayerdan to‘lanadi?» — Moliyaviy barqarorlik modeli',
+      financeSub: 'Loyiha nafaqat ijtimoiy muammoni hal qiladi, balki o‘zini-o‘zi moliyalashtiruvchi barqaror ekotizimga ega:',
+      step1Title: '1. B2B Buyurtmalar',
+      step1Desc: 'Banklar, aloqa operatorlari (call-markaz robotlari) va IT-kompaniyalarga tozalangan qoraqalpoq/o‘zbek audio datasetlarni litsenziyalash.',
+      step2Title: '2. Davlat tilini rivojlantirish grantlari',
+      step2Desc: 'Ona tilini raqamlashtirish va sun’iy intellekt modellarini yaratish bo‘yicha maqsadli grantlar.',
+      step3Title: '3. Ijtimoiy taqsimot (70 / 30)',
+      step3Desc: 'Tushumning 70% qismi bevosita nogironligi bor shaxslar va yoshlar hamyoniga to‘lanadi, 30% qismi ko‘zi ojizlar uchun bepul TTS dasturiga yo‘naltiriladi.',
+      dualImpactTitle: '♿ Inklyuzivlikning ikki tomonlama samarasi',
+      inSideTitle: 'Kirish tomonida (Bandlik)',
+      inSideDesc: 'Tayanch-harakat tizimida nuqsoni bor fuqarolar, dekretdagi onalar («Ayollar daftari») va chekka tuman yoshlari («Yoshlar daftari») faqat smartfon orqali daromad topadi.',
+      outSideTitle: 'Natija tomonida (Mahsulot)',
+      outSideDesc: 'Yig‘ilgan ovoz bazasi asosida ko‘zi ojizlar uchun birinchi tabiiy qoraqalpoqcha ekran o‘quvchi (Screen Reader) hamda nutqida nuqsoni borlar uchun ovozli yordamchi yaratiladi.'
+    },
+    qq: {
+      tagline: 'Tilińiz, dawısıńız, dáramatıńız',
+      largeFont: 'Úlken shrift',
+      contrast: 'Kontrast',
+      incTitle: 'Inklyuziv bántlik hám ana tilin sanlastırıw baǵdarlaması',
+      incDesc: 'Siz jazǵan dawıslar kózi ázziler ushın qaraqalpaq hám ózbek ekran oqıwshı (TTS) modellerin jaratıwǵa xızmet etedi.',
+      walletLabel: 'Shıjlanıńız',
+      fundingBadge: 'B2B + Til grantı esabınan',
+      withdrawBtn: '💳 Puldı sheshiw (Humo / Uzcard)',
+      dailyGoal: 'Kúndelikli maqset',
+      tabRecord: 'Dawıs jazıw',
+      tabVerify: 'Dawıstı tekseriw',
+      tabImpact: 'Sociallıq tásir & Model',
+      promptInstruction: 'Tómendegi gápti anıq hám tábiyiy dawısta oqıń:',
+      listenPrompt: 'Tekstti tıńlaw',
+      startRec: 'Dawıs jazıwdı baslaw',
+      stopRec: 'Toqtatıw',
+      reRecord: 'Qayta jazıw',
+      submitRec: 'Jiberiw hám dáramat alıw',
+      recordedAudioLabel: '🎧 Jazılǵan dawısıńız:',
+      tasksTitle: 'Sizge sáykes tapsırmalar',
+      tasksHint: 'Tańlaw ushın ústine basıń',
+      verifyTitle: 'Basqa paydalanıwshı dawısın tekseriń',
+      verifySub: 'Hár bir audio keminde 2 qatnasıwshı tárepinen tastıyıqlanǵannan keyin ǵana jasalma intellekt bazasına qosıladı. Bul jalǵan yamasa shawqımlı jazıwlardıń aldın aladı.',
+      playSample: 'Úlgi audionı tıńlaw',
+      verifyGood: 'Anıq hám durıs oqılǵan (+400 som)',
+      verifyBad: 'Shawqımlı / Qáte oqılǵan (+400 som)',
+      metric1: '6 ayda inklyuziv hám jas qatnasıwshılar qamtıwı',
+      metric2: 'Tazalanǵan qaraqalpaq hám ózbek dawıslı iboralar',
+      metric3: 'Úyden turıp, qarjısız dáramat tabıw múmkinshiligi',
+      financeTitle: '💰 «2 600 som qaydan tólenedi?» — Finanslıq turaqlılıq modeli',
+      financeSub: 'Joybar tek sociallıq máseleni sheship qoymastan, ózin-ózi qarjılandıratuǵın turaqlı ekosistemag‘a iye:',
+      step1Title: '1. B2B Buyırtpalar',
+      step1Desc: 'Bankler, baylanıs operatorları (call-oray robotları) hám IT-kompaniyalarǵa tazalanǵan qaraqalpaq/ózbek audio datasetlerin licenziyalaw.',
+      step2Title: '2. Mámleketlik tildi rawajlandırıw grantları',
+      step2Desc: 'Ana tilin sanlastırıw hám jasalma intellekt modellerin jaratıw boyınsha maqsetli grantlar.',
+      step3Title: '3. Sociallıq bólistiriw (70 / 30)',
+      step3Desc: 'Túsimniń 70% bólegi tikkeley mayıplıǵı bar shaxslar hám jaslar shıjlanına tólenedi, 30% bólegi kózi ázziler ushın biypul TTS baǵdarlamasına baǵdarlanadı.',
+      dualImpactTitle: '♿ Inklyuzivliktiń eki tárepleme nátiyjesi',
+      inSideTitle: 'Kiriw tárepinde (Bántlik)',
+      inSideDesc: 'Tayansh-háreket sistemasında nuqsanı bar puqaralar, dekrettegi analar («Hayallar dápteri») hám shetki rayon jasları («Jaslar dápteri») tek smartfon arqalı dáramat tabadı.',
+      outSideTitle: 'Nátiyje tárepinde (Ónim)',
+      outSideDesc: 'Jıynalǵan dawıs bazası tiykarında kózi ázziler ushın birinshi tábiyiy qaraqalpaqsha ekran oqıwshı (Screen Reader) hám sóylewinde nuqsanı barlar ushın dawıslı járdemshi jaratıladı.'
+    }
+  };
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('lang-uz').classList.toggle('active', lang === 'uz');
+    document.getElementById('lang-qq').classList.toggle('active', lang === 'qq');
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (i18n[lang][key]) el.textContent = i18n[lang][key];
+    });
+    showToast(lang === 'qq' ? 'Qaraqalpaq tili interfeysi tańlandı' : 'O‘zbek tili interfeysi tanlandi');
+  }
+
+  function toggleLargeFont() {
+    document.body.classList.toggle('large-font');
+    document.getElementById('btn-font').classList.toggle('active');
+  }
+
+  function toggleContrast() {
+    document.body.classList.toggle('high-contrast');
+    document.getElementById('btn-contrast').classList.toggle('active');
+  }
+
+  function updateCategoryBadge() {
+    const val = document.getElementById('user-category').value;
+    const msgs = {
+      inclusive: 'Siz inklyuziv ishtirokchi sifatida uydan turib +20% ijtimoiy bonus bilan ishlaysiz.',
+      youth: '«Yoshlar daftari» ishtirokchisi: har 20 ta tasdiqlangan audiodan so‘ng sertifikat beriladi.',
+      women: '«Ayollar daftari» / Dekretdagi onalar uchun moslashuvchan uydan daromad rejimi.',
+      volunteer: 'Ona tilimizni sun’iy intellektga o‘rgatishga qo‘shayotgan hissangiz uchun rahmat!'
+    };
+    showToast(msgs[val]);
+  }
+
+  function switchTab(tabName, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+  }
+
+  function formatMoney(num) {
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' so‘m';
+  }
+
+  function updateDashboardUI() {
+    const walletEl = document.getElementById('wallet-amount');
+    walletEl.textContent = formatMoney(state.balance);
+    walletEl.classList.add('bump');
+    setTimeout(() => walletEl.classList.remove('bump'), 300);
+
+    document.getElementById('modal-balance').textContent = formatMoney(state.balance);
+    document.getElementById('recorded-count-label').textContent = `Jami yozilgan: ${state.totalRecorded} ta audio`;
+
+    const pct = Math.min(100, Math.round((state.completedToday / dailyTarget) * 100));
+    document.getElementById('goal-fraction').textContent = `${state.completedToday}/${dailyTarget}`;
+    document.getElementById('goal-bar').style.width = pct + '%';
+
+    document.getElementById('xp-total').textContent = `Jami: ${state.xp} XP`;
+    if (state.xp >= 100) {
+      document.getElementById('rank-badge').textContent = '🎙️ Faol suxandon';
+      document.getElementById('xp-next').textContent = `Keyingi darajagacha: ${Math.max(0, 200 - state.xp)} XP`;
+    } else {
+      document.getElementById('rank-badge').textContent = '⭐ Yangi ovoz';
+      document.getElementById('xp-next').textContent = `Keyingi darajagacha: ${100 - state.xp} XP`;
+    }
+  }
+
+  function renderTasks() {
+    const grid = document.getElementById('tasks-grid');
+    grid.innerHTML = '';
+    state.tasks.forEach(task => {
+      const card = document.createElement('div');
+      card.className = 'task-card' + (task.id === selectedTaskId ? ' selected' : '') + (task.done ? ' done' : '');
+      card.onclick = () => selectTask(task.id);
+      card.innerHTML = `
+        <div class="task-card-top">
+          <span>${task.category}</span>
+          <span style="color: var(--primary);">${task.lang}</span>
+        </div>
+        <div class="task-card-text">${task.sentence}</div>
+        <div class="task-card-footer">
+          <span>+${formatMoney(task.reward)} · +${task.xp} XP</span>
+          <span>${task.done ? '✅ Bajarildi' : '🎙️ Tanlash'}</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function selectTask(id) {
+    selectedTaskId = id;
+    const task = state.tasks.find(t => t.id === id);
+    if (!task) return;
+    document.getElementById('current-task-category').textContent = `${task.category} · ${task.lang}`;
+    document.getElementById('current-task-reward').textContent = `+${formatMoney(task.reward)} · +${task.xp} XP`;
+    document.getElementById('prompt-text').textContent = task.sentence;
+    document.getElementById('prompt-purpose').textContent = '🎯 Maqsad: ' + task.purpose;
+    resetRecording();
+    renderTasks();
+  }
+
+  function speakPrompt() {
+    const text = document.getElementById('prompt-text').textContent.replace(/[«»]/g, '');
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+      showToast('🔊 Matn ovozli o‘qilmoqda...');
+    } else {
+      showToast('Brauzeringizda ovozli o‘qish qo‘llab-quvvatlanmaydi.');
+    }
+  }
+
+  // Waveform Idle Drawing
+  const canvas = document.getElementById('waveform');
+  const ctx = canvas.getContext('2d');
+
+  function drawIdleWave() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const bars = 52;
+    const barWidth = (canvas.width / bars) * 0.55;
+    const gap = canvas.width / bars;
+    ctx.fillStyle = '#94a3b8';
+    for (let i = 0; i < bars; i++) {
+      const h = 8 + Math.sin(i * 0.45) * 4;
+      const x = i * gap + (gap - barWidth) / 2;
+      const y = (canvas.height - h) / 2;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(x, y, barWidth, h, 4);
+      } else {
+        ctx.rect(x, y, barWidth, h);
+      }
+      ctx.fill();
+    }
+  }
+  drawIdleWave();
+
+  function visualizeLive() {
+    if (!isRecording) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const bars = 52;
+    const barWidth = (canvas.width / bars) * 0.55;
+    const gap = canvas.width / bars;
+
+    let dataArray = null;
+    if (analyser) {
+      dataArray = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(dataArray);
+    }
+
+    for (let i = 0; i < bars; i++) {
+      let amplitude = 12;
+      if (dataArray) {
+        const val = dataArray[i % dataArray.length] || 0;
+        amplitude = Math.max(10, (val / 255) * (canvas.height - 12));
+      } else {
+        amplitude = 14 + Math.abs(Math.sin(Date.now() / 140 + i * 0.4)) * 40;
+      }
+
+      const x = i * gap + (gap - barWidth) / 2;
+      const y = (canvas.height - amplitude) / 2;
+      ctx.fillStyle = i % 2 === 0 ? '#2563eb' : '#0d9488';
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(x, y, barWidth, amplitude, 4);
+      } else {
+        ctx.rect(x, y, barWidth, amplitude);
+      }
+      ctx.fill();
+    }
+    animationFrameId = requestAnimationFrame(visualizeLive);
+  }
+
+  async function startRecording() {
+    resetRecording(false);
+    isRecording = true;
+    isDemoMode = false;
+    secondsElapsed = 0;
+
+    document.getElementById('btn-start-rec').style.display = 'none';
+    document.getElementById('btn-stop-rec').style.display = 'inline-flex';
+    document.getElementById('rec-dot').classList.add('live');
+    document.getElementById('rec-status-text').textContent = 'Ovoz yozilmoqda... Gapiring';
+
+    timerInterval = setInterval(() => {
+      secondsElapsed++;
+      const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+      const secs = String(secondsElapsed % 60).padStart(2, '0');
+      document.getElementById('rec-timer').textContent = `${mins}:${secs}`;
+    }, 1000);
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioContext.createMediaStreamSource(stream);
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 128;
+      source.connect(analyser);
+
+      mediaRecorder = new MediaRecorder(stream);
+      audioChunks = [];
+      mediaRecorder.ondataavailable = e => {
+        if (e.data.size > 0) audioChunks.push(e.data);
+      };
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+        audioBlobUrl = URL.createObjectURL(blob);
+        const player = document.getElementById('audio-player');
+        player.src = audioBlobUrl;
+        const dl = document.getElementById('download-audio-btn');
+        dl.href = audioBlobUrl;
+        dl.download = `ovozim-topshiriq-${selectedTaskId}.webm`;
+        document.getElementById('audio-preview-box').classList.add('visible');
+        stream.getTracks().forEach(t => t.stop());
+      };
+      mediaRecorder.start();
+    } catch (err) {
+      isDemoMode = true;
+      document.getElementById('rec-status-text').textContent = 'Demo rejimda ovoz yozilmoqda...';
+    }
+
+    visualizeLive();
+  }
+
+  function stopRecording() {
+    if (!isRecording) return;
+    isRecording = false;
+    clearInterval(timerInterval);
+    if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+    document.getElementById('btn-stop-rec').style.display = 'none';
+    document.getElementById('btn-start-rec').style.display = 'inline-flex';
+    document.getElementById('rec-dot').classList.remove('live');
+    document.getElementById('rec-status-text').textContent = 'Yozib olindi! Tekshirib yuborishingiz mumkin';
+
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.stop();
+    } else if (isDemoMode) {
+      createSyntheticDemoWav();
+    }
+
+    document.getElementById('btn-reset-rec').disabled = false;
+    document.getElementById('btn-submit-rec').disabled = false;
+  }
+
+  function createSyntheticDemoWav() {
+    const sampleRate = 22050;
+    const duration = 2;
+    const numSamples = sampleRate * duration;
+    const buffer = new ArrayBuffer(44 + numSamples * 2);
+    const view = new DataView(buffer);
+
+    const writeStr = (offset, str) => {
+      for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+    };
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + numSamples * 2, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, numSamples * 2, true);
+
+    for (let i = 0; i < numSamples; i++) {
+      const t = i / sampleRate;
+      const env = Math.sin(Math.PI * (t / duration));
+      const sample = Math.sin(2 * Math.PI * 330 * t) * 0.25 * env;
+      view.setInt16(44 + i * 2, sample * 32767, true);
+    }
+
+    const blob = new Blob([buffer], { type: 'audio/wav' });
+    audioBlobUrl = URL.createObjectURL(blob);
+    const player = document.getElementById('audio-player');
+    player.src = audioBlobUrl;
+    const dl = document.getElementById('download-audio-btn');
+    dl.href = audioBlobUrl;
+    dl.download = `ovozim-demo-${selectedTaskId}.wav`;
+    document.getElementById('audio-preview-box').classList.add('visible');
+  }
+
+  function resetRecording(redraw = true) {
+    isRecording = false;
+    clearInterval(timerInterval);
+    if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    document.getElementById('btn-stop-rec').style.display = 'none';
+    document.getElementById('btn-start-rec').style.display = 'inline-flex';
+    document.getElementById('rec-dot').classList.remove('live');
+    document.getElementById('rec-status-text').textContent = 'Mikrofon tayyor';
+    document.getElementById('rec-timer').textContent = '00:00';
+    document.getElementById('btn-reset-rec').disabled = true;
+    document.getElementById('btn-submit-rec').disabled = true;
+    document.getElementById('audio-preview-box').classList.remove('visible');
+    if (redraw) drawIdleWave();
+  }
+
+  function submitRecording() {
+    const task = state.tasks.find(t => t.id === selectedTaskId);
+    const reward = task ? task.reward : 1200;
+    const earnedXp = task ? task.xp : 15;
+
+    state.balance += reward;
+    state.xp += earnedXp;
+    state.completedToday++;
+    state.totalRecorded++;
+    if (task) task.done = true;
+
+    saveState();
+    updateDashboardUI();
+    renderTasks();
+    resetRecording();
+
+    showToast(`🎉 Ajoyib! +${formatMoney(reward)} va +${earnedXp} XP qo‘shildi!`);
+
+    const nextTask = state.tasks.find(t => !t.done);
+    if (nextTask) {
+      setTimeout(() => selectTask(nextTask.id), 600);
+    }
+  }
+
+  function playSampleVerificationAudio() {
+    const text = document.getElementById('verify-sentence').textContent.replace(/[«»]/g, '');
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
+    showToast('🎧 Tekshirilayotgan foydalanuvchi audiosi ijro etilmoqda...');
+  }
+
+  function submitVerification(isValid) {
+    state.balance += 400;
+    state.xp += 10;
+    saveState();
+    updateDashboardUI();
+
+    verifyIndex = (verifyIndex + 1) % verifySamples.length;
+    document.getElementById('verify-meta').textContent = verifySamples[verifyIndex].meta;
+    document.getElementById('verify-sentence').textContent = verifySamples[verifyIndex].sentence;
+
+    showToast(isValid
+      ? '✅ Ovoz tasdiqlandi! Anti-fraud tekshiruvi uchun +400 so‘m va +10 XP!'
+      : '🛡️ Shovqinli yozuv belgilandi! Sifat nazorati uchun +400 so‘m va +10 XP!'
+    );
+  }
+
+  function openWithdrawModal() {
+    document.getElementById('withdraw-modal').classList.add('open');
+  }
+
+  function closeWithdrawModal() {
+    document.getElementById('withdraw-modal').classList.remove('open');
+  }
+
+  function processWithdraw() {
+    if (state.balance < 5000) {
+      showToast('ℹ️ Minimal yechish summasi 5 000 so‘m. Yana 1–2 ta ovoz yozing!');
+      return;
+    }
+    showToast(`✅ ${formatMoney(state.balance)} kartangizga o‘tkazish uchun qabul qilindi!`);
+    state.balance = 0;
+    saveState();
+    updateDashboardUI();
+    closeWithdrawModal();
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3400);
+  }
+
+  // Initialize on load
+  renderTasks();
+  updateDashboardUI();
+</script>
+</body>
+</html>
